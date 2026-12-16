@@ -1,7 +1,7 @@
 function maxProfit(arr) {
   let minVal = arr[0];
   let profit = 0;
-  for (let i = 0; i < arr.length; i++) {
+  for (let i = 1; i < arr.length; i++) {
     minVal = Math.min(minVal, arr[i]);
     profit = Math.max(profit, arr[i] - minVal);
   }
