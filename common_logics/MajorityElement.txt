@@ -1,0 +1,88 @@
+Moore's voting algorithm :
+==========================
+
+input : arr[2,2,1,1,1,2,2]
+keep initial value as count as 0;
+count=0;
+keep current value of arr[0] (starting from the array)
+majorityValue=arr[0] = 2 (in this instance)
+
+now traversing along the array
+[2,2,1,1,1,2,2] => array
+ 0 1,2,3,4,5,6  => corresponding index
+
+when arr[0]=2
+count=0;
+
+now the basic logic we are going to apply
+if(count===0){
+    majorityValue=arr[i];
+}
+
+then when the arr[i] equals majorityValue then we need to increment the count, else decrement the count
+if(arr[i]===majorityValue){
+count++;
+}else{
+    count--;
+}
+
+let's see the answer below based on the input
+majorityValue (arr[0])=2;
+count=0;
+
+[2,2,1,1,1,2,2]
+ ^
+ as per condition 
+ count =0; majorityValue=2;
+ majorityValue==arr[0] so count++
+
+ now majorityValue=2;
+ count=1;
+
+ [2,2,1,1,1,2,2]
+    ^
+ as per condition
+ count =1; majorityValue=2
+ arr[1] ((again as per the array traversing)) =2
+ now majorityValue===arr[i]
+ count=2 (incremented since the values are same)
+
+ [2,2,1,1,1,2,2]
+      ^
+ count =2, majorityValue=2 
+ arr[2] ((again as per the array traversing)) =1
+ now arr[2] not equals majorityValue so decrement
+ count =1, majorityValue value still stays 2 (count hasn't become 0 yet)
+
+ [2,2,1,1,1,2,2]
+        ^
+ count =1, majorityValue=2
+ arr[3] ((again as per the array traversing)) =1
+ now arr[3] not equals majorityValue so decrement again
+ count =0, majorityValue=arr[3]=1 (as per logic when count is 0 then majorityValue will be that element)
+
+ [2,2,1,1,1,2,2]
+          ^
+ count=0; majorityValue=1
+ now arr[4] =1, which equals majorityValue so as per conditon increment count
+ count =1; majorityValue=1;
+
+ [2,2,1,1,1,2,2]
+            ^
+ count=1; majorityValue=1
+ now arr[5`]=2, majorityValue not equals arr[5] 2 so decrement count 
+ count=0; majorityValue=2 (arr[5]-> 2) as per condition
+
+ [2,2,1,1,1,2,2]
+              ^
+ count=0; majorityValue=2;
+ arr[6]->2 , majorityValue equals arr[i] -> 2
+ count becomes 1, majorityValue stays 2
+
+ Final answer =2;
+
+
+
+
+
+

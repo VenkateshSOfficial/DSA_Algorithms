@@ -8,4 +8,4 @@ function profit(arr: number[]): number {
     return profit;
 }
 
-console.log(`The profit : ${profit([7, 0, 1, 3, 6, 4])}`);
+console.log(`The profit : ${profit([8,6,9,11,2,4,21])}`);
